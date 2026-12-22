@@ -26,10 +26,10 @@ async function openScene(page: Page): Promise<void> {
     await page.addInitScript(installFakeXR);
     await page.goto("/e2e/pages/xr.html");
     await page.evaluate(async () => {
-        const B = (await import("/dist/index.js" as string)) as typeof import("../src/index");
-        const X = (await import(
-            "/packages/xr/dist/index.js" as string
-        )) as typeof import("../packages/xr/src/index");
+        const B = (await import(
+            "/node_modules/@brio-js/core/dist/index.js" as string
+        )) as typeof import("@brio-js/core");
+        const X = (await import("/dist/index.js" as string)) as typeof import("../src/index");
         const container = window.__must(document.getElementById("game"), "#game");
         const game = new B.BrioGame({
             width: 480,

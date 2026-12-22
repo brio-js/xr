@@ -4,9 +4,14 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>BrioJS - VR Gallery (WebXR example)</title>
-        <!-- @brio-js/xr imports the core by its package name, as it would in a game bundle -->
+        <!-- Both packages by name, as a game bundle would import them -->
         <script type="importmap">
-            { "imports": { "@brio-js/core": "../../dist/index.js" } }
+            {
+                "imports": {
+                    "@brio-js/core": "../../node_modules/@brio-js/core/dist/index.js",
+                    "@brio-js/xr": "../../dist/index.js"
+                }
+            }
         </script>
         <style>
             body {

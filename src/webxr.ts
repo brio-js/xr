@@ -8,11 +8,7 @@ export type XRSessionMode = "inline" | "immersive-vr" | "immersive-ar";
 
 /** Reference spaces a session can be asked for. */
 export type XRReferenceSpaceType =
-    | "viewer"
-    | "local"
-    | "local-floor"
-    | "bounded-floor"
-    | "unbounded";
+    "viewer" | "local" | "local-floor" | "bounded-floor" | "unbounded";
 
 /** A point or a quaternion of a WebXR pose (`DOMPointReadOnly`). */
 export interface XRPointLike {

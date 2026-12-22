@@ -18,9 +18,9 @@ import type {
     XRWebGLLayerConstructor,
     XRWebGLLayerLike,
 } from "../src/index";
-import { createRecordingContext } from "../../../tests/helpers/recordingContext";
-import { fake, must } from "../../../tests/helpers/fake";
-import { stubCanvasContext } from "../../../tests/helpers/canvas";
+import { createRecordingContext } from "./helpers/recordingContext";
+import { fake, must } from "./helpers/fake";
+import { stubCanvasContext } from "./helpers/canvas";
 
 beforeEach(() => {
     stubCanvasContext(() => createRecordingContext().ctx);
@@ -366,12 +366,12 @@ describe("@brio-js/xr packaging", () => {
             name: "@brio-js/xr",
             version: BRIO_XR_VERSION,
             peerDependencies: { "@brio-js/core": BRIO_XR_CORE_RANGE },
-            repository: { directory: "packages/xr" },
+            repository: { url: "git+https://github.com/brio-js/xr.git" },
             publishConfig: { access: "public" },
         });
         expect(manifest).not.toHaveProperty("dependencies");
-        // `"private": true` is the documented hold that lets a merge into main release core alone before the first XR
-        // release (CONTRIBUTING.md, "Releasing @brio-js/xr"); anything else must be publishable as is
+        // `"private": true` holds the package back until a maintainer publishes its first version (README, "Releasing");
+        // anything else must be publishable as is
         expect([undefined, true]).toContain((manifest as { private?: unknown }).private);
         for (const file of ["README.md", "LICENSE.txt", "CHANGELOG.md"]) {
             expect(existsSync(resolve(root, file)), file).toBe(true);
