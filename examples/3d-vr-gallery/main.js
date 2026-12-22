@@ -10,7 +10,7 @@ import {
     BrioCamera3D,
     BrioLight,
 } from "@brio-js/core";
-import { BrioXR } from "../../packages/xr/dist/index.js";
+import { BrioXR } from "@brio-js/xr";
 
 const game = new BrioGame({
     width: 960,

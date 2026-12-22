@@ -15,14 +15,13 @@
         "meta-quest",
         "typescript"
     ],
-    "homepage": "https://github.com/brio-js/brio-js/tree/main/packages/xr#readme",
+    "homepage": "https://github.com/brio-js/xr#readme",
     "bugs": {
-        "url": "https://github.com/brio-js/brio-js/issues"
+        "url": "https://github.com/brio-js/xr/issues"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/brio-js/brio-js.git",
-        "directory": "packages/xr"
+        "url": "git+https://github.com/brio-js/xr.git"
     },
     "license": "MIT",
     "author": {
@@ -52,9 +51,27 @@
         "access": "public"
     },
     "scripts": {
-        "prepack": "npm run --prefix ../.. build"
+        "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc && ts-add-js-extension --dir=dist",
+        "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json && node scripts/check-type-escapes.mjs",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:e2e": "npm run build && playwright test",
+        "check": "npm run typecheck && npm test && npm run build",
+        "serve": "npm run build && node e2e/serve.mjs 8080",
+        "prepack": "npm run build"
     },
     "peerDependencies": {
         "@brio-js/core": ">=0.4.0 <0.5.0"
+    },
+    "devDependencies": {
+        "@brio-js/core": "^0.4.0",
+        "@playwright/test": "1.64.1",
+        "@types/jsdom": "^30.0.0",
+        "@types/node": "^26.6.12",
+        "jsdom": "^30.1.3",
+        "prettier": "^3.10.3",
+        "ts-add-js-extension": "^1.6.6",
+        "typescript": "~5.8.3",
+        "vitest": "^5.1.2"
     }
 }
