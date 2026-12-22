@@ -1,0 +1,68 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// Browser end-to-end tests: the package built into `dist/` runs against an emulated WebXR runtime.
+// Chromium always runs; Firefox and WebKit are opt-in (`BRIO_E2E_ALL_BROWSERS=1`) because they need host
+// libraries that not every development machine provides.
+const PORT = Number(process.env.BRIO_E2E_PORT ?? 4173);
+const ALL_BROWSERS = process.env.BRIO_E2E_ALL_BROWSERS === "1";
+const viewport = { width: 1280, height: 900 };
+
+export default defineConfig({
+    testDir: "./e2e",
+    outputDir: "./test-results",
+    fullyParallel: true,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 1 : 0,
+    reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+    use: {
+        baseURL: `http://127.0.0.1:${PORT}`,
+        viewport,
+        deviceScaleFactor: 1,
+        trace: "retain-on-failure",
+    },
+    projects: [
+        {
+            name: "chromium",
+            use: {
+                ...devices["Desktop Chrome"],
+                viewport,
+                deviceScaleFactor: 1,
+                launchOptions: {
+                    // A browser that is already installed, instead of the one of this Playwright version
+                    executablePath: process.env.BRIO_E2E_CHROMIUM || undefined,
+                    // SwiftShader (CPU) WebGL2: identical pixels on any host, no GPU required in CI
+                    args: [
+                        "--use-gl=angle",
+                        "--use-angle=swiftshader",
+                        "--enable-unsafe-swiftshader",
+                        "--ignore-gpu-blocklist",
+                    ],
+                },
+            },
+        },
+        ...(ALL_BROWSERS
+            ? [
+                  {
+                      name: "firefox",
+                      use: {
+                          ...devices["Desktop Firefox"],
+                          viewport,
+                          deviceScaleFactor: 1,
+                          launchOptions: { firefoxUserPrefs: { "webgl.force-enabled": true } },
+                      },
+                  },
+                  {
+                      name: "webkit",
+                      use: { ...devices["Desktop Safari"], viewport, deviceScaleFactor: 1 },
+                  },
+              ]
+            : []),
+    ],
+    webServer: {
+        command: `node e2e/serve.mjs ${PORT}`,
+        url: `http://127.0.0.1:${PORT}/examples/3d-vr-gallery/`,
+        reuseExistingServer: !process.env.CI,
+        stdout: "ignore",
+        stderr: "pipe",
+    },
+});

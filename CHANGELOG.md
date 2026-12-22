@@ -25,4 +25,4 @@ done yet. Needs `@brio-js/core` 0.4.
 - Structural WebXR types (`XRSessionLike`, `XRSystemLike`, ...), so the package compiles without `@types/webxr` and
   runs against emulators through the `system` and `layer` options.
 
-[Unreleased]: https://github.com/glgreg/brio-js/commits/develop/packages/xr
+[Unreleased]: https://github.com/brio-js/xr/commits/develop
