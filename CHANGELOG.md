@@ -7,6 +7,8 @@ While the major version is `0`, minor releases may include breaking changes.
 
 ## [Unreleased]
 
+## [0.1.0-beta.0] - 2026-12-24
+
 First release, as a beta: tested with a fake session and an emulated WebXR runtime, and run on a Meta Quest 3S
 (Quest Browser 158), but the budget measurements of the XR study (phase 2) and the controller and hand input are not
 done yet. Needs `@brio-js/core` 0.4.
@@ -25,4 +27,5 @@ done yet. Needs `@brio-js/core` 0.4.
 - Structural WebXR types (`XRSessionLike`, `XRSystemLike`, ...), so the package compiles without `@types/webxr` and
   runs against emulators through the `system` and `layer` options.
 
-[Unreleased]: https://github.com/brio-js/xr/commits/develop
+[Unreleased]: https://github.com/brio-js/xr/compare/v0.1.0-beta.0...develop
+[0.1.0-beta.0]: https://github.com/brio-js/xr/releases/tag/v0.1.0-beta.0

@@ -370,9 +370,7 @@ describe("@brio-js/xr packaging", () => {
             publishConfig: { access: "public" },
         });
         expect(manifest).not.toHaveProperty("dependencies");
-        // `"private": true` holds the package back until a maintainer publishes its first version (README, "Releasing");
-        // anything else must be publishable as is
-        expect([undefined, true]).toContain((manifest as { private?: unknown }).private);
+        expect(manifest).not.toHaveProperty("private");
         for (const file of ["README.md", "LICENSE.txt", "CHANGELOG.md"]) {
             expect(existsSync(resolve(root, file)), file).toBe(true);
         }

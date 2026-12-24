@@ -7,8 +7,6 @@ Status: **beta** (`0.1.0-beta.x`, npm dist-tag `next`). It runs on a Meta Quest 
 WebXR runtime, but the frame budget measurements of the XR study ([`XR_STUDY_PLAN.md`](https://github.com/brio-js/brio-js/blob/main/docs/plans/XR_STUDY_PLAN.md), phase 2) and the
 controller and hand input are not done yet, so the API may still change between betas.
 
-The first version is not on npm yet. Once it is:
-
 ```sh
 npm install @brio-js/core@^0.4.0 @brio-js/xr@next
 ```
@@ -74,8 +72,8 @@ Merging `develop` into `main` releases the version in `package.json`; merging in
 prerelease. The steps are in [`brio-js/.github`](https://github.com/brio-js/.github#releasing-a-package).
 `BRIO_XR_VERSION` in `src/version.ts` changes with the version, which a test checks.
 
-The package is `"private": true` until a maintainer publishes `0.1.0-beta.0` by hand: npm can only trust the release
-workflow of a package that exists.
+A maintainer publishes the first version, `0.1.0-beta.0`, by hand: npm can only trust the release workflow of a package
+that exists.
 
 ## License
 
