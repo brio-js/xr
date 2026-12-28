@@ -1,5 +1,5 @@
 /** Version of `@brio-js/xr` (kept equal to `package.json` by a test). */
-export const BRIO_XR_VERSION = "0.1.0-beta.0";
+export const BRIO_XR_VERSION = "0.1.0-beta.1";
 
 /** Versions of `@brio-js/core` this package works with (its `peerDependencies` range, checked by a test). */
 export const BRIO_XR_CORE_RANGE = ">=0.4.0 <0.5.0";
