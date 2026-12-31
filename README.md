@@ -38,7 +38,7 @@ controller and hand input are not done yet, so the API may still change between 
 ## Quick start
 
 ```sh
-npm install @brio-js/core@^0.5.0 @brio-js/xr@next
+npm install @brio-js/core@^0.6.0 @brio-js/xr@next
 ```
 
 ```ts
@@ -75,7 +75,7 @@ mixed reality. See
 
 | `@brio-js/xr` | `@brio-js/core` |
 | ------------- | --------------- |
-| 0.1.x         | 0.4.x, 0.5.x    |
+| 0.1.x         | 0.4.x to 0.6.x  |
 
 `BRIO_XR_VERSION` and `BRIO_XR_CORE_RANGE` hold the same information at run time. `enterVR()` checks that the
 installed core has the hooks the package drives and fails with one message that names both packages when it does not.
