@@ -7,6 +7,13 @@ While the major version is `0`, minor releases may include breaking changes.
 
 ## [Unreleased]
 
+## [0.1.0-beta.2] - 2026-12-31
+
+### Changed
+
+- Works with `@brio-js/core` 0.5 as well as 0.4. From 0.5 on, `renderBackend: "auto"` may pick WebGPU, which has no
+  WebXR support here: create the game with `renderBackend: "webgl2"`, as the examples do.
+
 ## [0.1.0-beta.1] - 2026-12-28
 
 No change in the API or in the behavior: the code is that of 0.1.0-beta.0.
@@ -36,6 +43,7 @@ done yet. Needs `@brio-js/core` 0.4.
 - Structural WebXR types (`XRSessionLike`, `XRSystemLike`, ...), so the package compiles without `@types/webxr` and
   runs against emulators through the `system` and `layer` options.
 
-[Unreleased]: https://github.com/brio-js/xr/compare/v0.1.0-beta.1...develop
+[Unreleased]: https://github.com/brio-js/xr/compare/v0.1.0-beta.2...develop
+[0.1.0-beta.2]: https://github.com/brio-js/xr/compare/v0.1.0-beta.1...v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/brio-js/xr/compare/v0.1.0-beta.0...v0.1.0-beta.1
 [0.1.0-beta.0]: https://github.com/brio-js/xr/releases/tag/v0.1.0-beta.0
