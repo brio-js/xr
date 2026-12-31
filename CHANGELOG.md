@@ -7,6 +7,12 @@ While the major version is `0`, minor releases may include breaking changes.
 
 ## [Unreleased]
 
+## [0.1.0-beta.3] - 2026-12-31
+
+### Changed
+
+- Works with `@brio-js/core` 0.6 as well as 0.4 and 0.5.
+
 ## [0.1.0-beta.2] - 2026-12-31
 
 ### Changed
@@ -43,7 +49,8 @@ done yet. Needs `@brio-js/core` 0.4.
 - Structural WebXR types (`XRSessionLike`, `XRSystemLike`, ...), so the package compiles without `@types/webxr` and
   runs against emulators through the `system` and `layer` options.
 
-[Unreleased]: https://github.com/brio-js/xr/compare/v0.1.0-beta.2...develop
+[Unreleased]: https://github.com/brio-js/xr/compare/v0.1.0-beta.3...develop
+[0.1.0-beta.3]: https://github.com/brio-js/xr/compare/v0.1.0-beta.2...v0.1.0-beta.3
 [0.1.0-beta.2]: https://github.com/brio-js/xr/compare/v0.1.0-beta.1...v0.1.0-beta.2
 [0.1.0-beta.1]: https://github.com/brio-js/xr/compare/v0.1.0-beta.0...v0.1.0-beta.1
 [0.1.0-beta.0]: https://github.com/brio-js/xr/releases/tag/v0.1.0-beta.0
