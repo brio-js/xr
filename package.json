@@ -1,6 +1,6 @@
 {
     "name": "@brio-js/xr",
-    "version": "0.1.0-beta.7",
+    "version": "0.1.0-beta.8",
     "description": "Virtual reality for BrioJS games through WebXR: stereo rendering, head pose and a movable player origin, with zero runtime dependencies.",
     "keywords": [
         "brio-js",
@@ -60,7 +60,7 @@
         "prepack": "npm run build"
     },
     "peerDependencies": {
-        "@brio-js/core": ">=0.4.0 <0.11.0"
+        "@brio-js/core": ">=0.4.0 <0.12.0"
     },
     "devDependencies": {
         "@brio-js/core": "^0.4.0",
